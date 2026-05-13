@@ -1,3 +1,4 @@
+import { Outlet } from "react-router-dom";
 import { Link } from "react-router-dom";
 import TodoItem from "../components/TodoItem";
 
@@ -6,6 +7,7 @@ const TodoList = () => {
     { id: 1, text: "Finalize React Syllabus", status: "Pending" },
     { id: 2, text: "Code Debugging Session", status: "Done" },
   ];
+
 
   return (
     <div className="container">
@@ -18,12 +20,12 @@ const TodoList = () => {
       <div className="row">
         <div className="col-md-7">
           <div className="list-group shadow-sm border-0">
-            {tasks.map((t) => (
-              <TodoItem task={t} />
+            {myTasks.map((t) => (
+              <TodoItem key={t.id} task={t}/>
             ))}
           </div>
         </div>
-        <div className="col-md-5"></div>
+        <div className="col-md-5"><Outlet /></div>
       </div>
     </div>
   );
